@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: transparent;
+  color: #202124;
+}
+
+.clock {
+  background: #f2f2f4;
+  border: 1px solid #e5e5e7;
+  border-radius: 24px;
+  padding: 28px;
+  text-align: center;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #929298;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.time {
+  font-size: clamp(48px, 12vw, 76px);
+  font-weight: 600;
+  letter-spacing: -5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.date {
+  font-size: 15px;
+  color: #77777e;
+  margin-top: 12px;
+  text-transform: capitalize;
+}
+
+.line {
+  height: 1px;
+  background: #dedee2;
+  margin: 22px 0 16px;
+}
+
+.footer {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a0a0a5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+
+  <div class="time" id="time">00:00:00</div>
+
+  <div class="date" id="date"></div>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+
+  document.getElementById("time").textContent =
+    now.toLocaleTimeString("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("fr-FR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
